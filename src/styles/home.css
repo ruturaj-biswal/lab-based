@@ -1,0 +1,268 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Sora', sans-serif;
+    overflow-x: hidden;
+}
+
+
+/* ================= CONTAINER ================= */
+
+.home-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+    z-index: 1;
+}
+
+
+/* ================= VIDEO ================= */
+
+.home-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    filter: brightness(0.75) contrast(1.1);
+}
+
+
+/* ================= OVERLAY ================= */
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: -1;
+}
+
+
+/* ================= CONTENT ================= */
+
+.content-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    animation: fadeInUp 1s ease;
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ================= TITLE ================= */
+
+.home-title {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-align: center;
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+    animation: slideInDown 0.8s ease;
+}
+
+@keyframes slideInDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #a8e063, #56ab2f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 2.5rem;
+}
+
+
+/* ================= SUBTITLE ================= */
+
+.home-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 15px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ================= GRID ================= */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 1100px;
+}
+
+
+/* ================= CARD ================= */
+
+.feature-card {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(12px);
+    padding: 22px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.feature-card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    border-left: 3px solid #56ab2f;
+    padding-left: 10px;
+}
+
+.feature-card p {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    opacity: 0.9;
+}
+
+.feature-card ul {
+    font-size: 0.8rem;
+    padding-left: 15px;
+    margin-bottom: 10px;
+}
+
+.feature-card ul li {
+    margin-bottom: 5px;
+}
+
+
+/* ================= HOVER ================= */
+
+.feature-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    background: rgba(0, 0, 0, 0.7);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+}
+
+
+/* ================= TAG ================= */
+
+.tag {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 5px 10px;
+    font-size: 0.7rem;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.ml {
+    background: #ef4444;
+}
+
+.ai {
+    background: #3b82f6;
+}
+
+.advanced {
+    background: #a855f7;
+}
+
+.full {
+    background: #22c55e;
+}
+
+.db {
+    background: #f59e0b;
+}
+
+
+/* ================= BUTTON ================= */
+
+.btn {
+    font-size: 0.8rem;
+    margin-top: 10px;
+    display: inline-block;
+    opacity: 0.9;
+}
+
+
+/* ================= 🔥 BIG DASHBOARD ================= */
+
+.feature-card.dashboard {
+    grid-column: span 2;
+    min-height: 320px;
+    background: rgba(0, 0, 0, 0.65);
+    border: 2px solid rgba(86, 171, 47, 0.6);
+}
+
+.feature-card.dashboard h2 {
+    font-size: 1.5rem;
+}
+
+.feature-card.dashboard .tag {
+    background: linear-gradient(135deg, #ffd700, #ffa500);
+    color: #000;
+    font-weight: 700;
+}
+
+.feature-card.dashboard:hover {
+    transform: translateY(-10px) scale(1.04);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px) {
+    .home-title {
+        font-size: 2rem;
+    }
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+    .feature-card.dashboard {
+        grid-column: span 1;
+    }
+}
